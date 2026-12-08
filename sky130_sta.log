@@ -1,0 +1,81 @@
+Warning: pdk/sky130_fd_sc_hd/generated/sky130_fd_sc_hd__tt_025C_1v80.lib, line 31 default_operating_condition tt_025C_1v80 not found.
+Error: reports/ppa/cpu_core_sky130_mapped.v, line 122575 syntax error.
+
+========== DESIGN CHECK ==========
+Warning: There are 27 unconstrained endpoints.
+
+========== WORST TIMING PATH ==========
+Startpoint: reset (input port clocked by core_clk)
+Endpoint: _21703_ (recovery check against rising-edge clock core_clk)
+Path Group: **async_default**
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.1000    0.0000    0.0000   clock core_clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       1.0000    1.0000 v input external delay
+   0.9290    0.1000    0.0000    1.0000 v reset (in)
+   0.0036    0.0410    0.0657    1.0657 ^ _09542_/Y (sky130_fd_sc_hd__clkinv_1)
+             0.0410    0.0000    1.0657 ^ _21703_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                 1.0657   data arrival time
+
+             0.1000   10.0000   10.0000   clock core_clk (rise edge)
+                       0.0000   10.0000   clock network delay (ideal)
+                      -0.2000    9.8000   clock uncertainty
+                       0.0000    9.8000   clock reconvergence pessimism
+                                 9.8000 ^ _21703_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                       0.2482   10.0482   library recovery time
+                                10.0482   data required time
+-------------------------------------------------------------------------------
+                                10.0482   data required time
+                                -1.0657   data arrival time
+-------------------------------------------------------------------------------
+                                 8.9825   slack (MET)
+
+
+Startpoint: _21703_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _20199_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.1000    0.0000    0.0000   clock core_clk (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.1000    0.0000    0.0000 ^ _21703_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.1147    0.9873    1.0062    1.0062 ^ _21703_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.0065    0.1521    0.2261    1.2323 ^ _09571_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.0022    0.1558    0.0968    1.3291 v _09671_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0066    0.3237    0.3822    1.7114 ^ _09676_/Y (sky130_fd_sc_hd__o32ai_1)
+   0.0649    0.8992    0.7663    2.4777 ^ _09677_/X (sky130_fd_sc_hd__and2_0)
+   0.0767    2.2564    1.8251    4.3028 ^ _09703_/Y (sky130_fd_sc_hd__nor3b_1)
+   0.0023    0.3678    0.3774    4.6802 v _09765_/Y (sky130_fd_sc_hd__a222oi_1)
+   0.4927   10.6373    7.9787   12.6590 ^ _09768_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0183    2.0290    1.5398   14.1987 v _09769_/Y (sky130_fd_sc_hd__a22oi_1)
+   0.0120    0.5198    0.9562   15.1549 ^ _09839_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.0022    0.0943    0.1212   15.2761 v _09981_/X (sky130_fd_sc_hd__xor2_1)
+   0.0108    0.4567    0.4665   15.7426 ^ _09985_/Y (sky130_fd_sc_hd__a221oi_1)
+   5.1131   89.7820   65.5404   81.2830 ^ _09986_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.0364   17.8173   17.4518   98.7349 v _18412_/Y (sky130_fd_sc_hd__nand2_1)
+   0.1091    1.8484    8.5764  107.3112 ^ _18413_/Y (sky130_fd_sc_hd__nor2_1)
+             1.8484    0.0000  107.3112 ^ _20199_/DE (sky130_fd_sc_hd__edfxtp_1)
+                               107.3112   data arrival time
+
+             0.1000   10.0000   10.0000   clock core_clk (rise edge)
+                       0.0000   10.0000   clock network delay (ideal)
+                      -0.2000    9.8000   clock uncertainty
+                       0.0000    9.8000   clock reconvergence pessimism
+                                 9.8000 ^ _20199_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                      -0.3949    9.4051   library setup time
+                                 9.4051   data required time
+-------------------------------------------------------------------------------
+                                 9.4051   data required time
+                              -107.3112   data arrival time
+-------------------------------------------------------------------------------
+                               -97.9061   slack (VIOLATED)
+
+
+
+========== WORST SLACK ==========
+worst slack -97.91

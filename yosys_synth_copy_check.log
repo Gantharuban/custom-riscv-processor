@@ -1,0 +1,1331 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `
+read_verilog synth/rtl/adder.v synth/rtl/alu.v synth/rtl/branch_comparator.v
+read_verilog synth/rtl/control_unit.v synth/rtl/data_memory.v synth/rtl/imm_gen.v
+read_verilog synth/rtl/instruction_decoder.v synth/rtl/instruction_memory.v
+read_verilog synth/rtl/program_counter.v synth/rtl/register_file.v synth/rtl/cpu_core.v
+hierarchy -check -top cpu_core
+proc
+opt
+check
+' --
+
+1. Executing Verilog-2005 frontend: synth/rtl/adder.v
+Parsing Verilog input from `synth/rtl/adder.v' to AST representation.
+Generating RTLIL representation for module `\adder'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: synth/rtl/alu.v
+Parsing Verilog input from `synth/rtl/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: synth/rtl/branch_comparator.v
+Parsing Verilog input from `synth/rtl/branch_comparator.v' to AST representation.
+Generating RTLIL representation for module `\branch_comparator'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: synth/rtl/control_unit.v
+Parsing Verilog input from `synth/rtl/control_unit.v' to AST representation.
+Generating RTLIL representation for module `\control_unit'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: synth/rtl/data_memory.v
+Parsing Verilog input from `synth/rtl/data_memory.v' to AST representation.
+Generating RTLIL representation for module `\data_memory'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: synth/rtl/imm_gen.v
+Parsing Verilog input from `synth/rtl/imm_gen.v' to AST representation.
+Generating RTLIL representation for module `\imm_gen'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: synth/rtl/instruction_decoder.v
+Parsing Verilog input from `synth/rtl/instruction_decoder.v' to AST representation.
+Generating RTLIL representation for module `\instruction_decoder'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: synth/rtl/instruction_memory.v
+Parsing Verilog input from `synth/rtl/instruction_memory.v' to AST representation.
+Generating RTLIL representation for module `\instruction_memory'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: synth/rtl/program_counter.v
+Parsing Verilog input from `synth/rtl/program_counter.v' to AST representation.
+Generating RTLIL representation for module `\program_counter'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: synth/rtl/register_file.v
+Parsing Verilog input from `synth/rtl/register_file.v' to AST representation.
+Generating RTLIL representation for module `\register_file'.
+Warning: Replacing memory \registers with list of registers. See synth/rtl/register_file.v:29
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: synth/rtl/cpu_core.v
+Parsing Verilog input from `synth/rtl/cpu_core.v' to AST representation.
+Generating RTLIL representation for module `\cpu_core'.
+Successfully finished Verilog frontend.
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \cpu_core
+Used module:     \branch_comparator
+Used module:     \data_memory
+Used module:     \alu
+Used module:     \register_file
+Used module:     \control_unit
+Used module:     \imm_gen
+Used module:     \instruction_decoder
+Used module:     \instruction_memory
+Used module:     \program_counter
+
+12.2. Analyzing design hierarchy..
+Top module:  \cpu_core
+Used module:     \branch_comparator
+Used module:     \data_memory
+Used module:     \alu
+Used module:     \register_file
+Used module:     \control_unit
+Used module:     \imm_gen
+Used module:     \instruction_decoder
+Used module:     \instruction_memory
+Used module:     \program_counter
+Removing unused module `\adder'.
+Removed 1 unused modules.
+
+13. Executing PROC pass (convert processes to netlists).
+
+13.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+13.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$synth/rtl/register_file.v:0$1722 in module register_file.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/register_file.v:0$1722 in module register_file.
+Removed 1 dead cases from process $proc$synth/rtl/register_file.v:0$1719 in module register_file.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/register_file.v:0$1719 in module register_file.
+Marked 3 switch rules as full_case in process $proc$synth/rtl/register_file.v:26$1706 in module register_file.
+Marked 2 switch rules as full_case in process $proc$synth/rtl/program_counter.v:10$1700 in module program_counter.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/instruction_memory.v:68$1122 in module instruction_memory.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/instruction_decoder.v:21$834 in module instruction_decoder.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/imm_gen.v:9$833 in module imm_gen.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/data_memory.v:31$314 in module data_memory.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/data_memory.v:23$303 in module data_memory.
+Removed 2 dead cases from process $proc$synth/rtl/control_unit.v:29$23 in module control_unit.
+Marked 12 switch rules as full_case in process $proc$synth/rtl/control_unit.v:29$23 in module control_unit.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/branch_comparator.v:9$16 in module branch_comparator.
+Marked 1 switch rules as full_case in process $proc$synth/rtl/alu.v:9$2 in module alu.
+Removed a total of 4 dead cases.
+
+13.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 567 assignments to connections.
+
+13.4. Executing PROC_INIT pass (extract init attributes).
+
+13.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+Found async reset \reset in `\program_counter.$proc$synth/rtl/program_counter.v:10$1700'.
+
+13.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~25 debug messages>
+
+13.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\register_file.$proc$synth/rtl/register_file.v:0$1722'.
+     1/1: $1$mem2reg_rd$\registers$synth/rtl/register_file.v:41$1705_DATA[31:0]$1724
+Creating decoders for process `\register_file.$proc$synth/rtl/register_file.v:0$1719'.
+     1/1: $1$mem2reg_rd$\registers$synth/rtl/register_file.v:38$1704_DATA[31:0]$1721
+Creating decoders for process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+     1/37: $2$mem2reg_wr$\registers$synth/rtl/register_file.v:32$1703_ADDR[4:0]$1713
+     2/37: $2$mem2reg_wr$\registers$synth/rtl/register_file.v:32$1703_DATA[31:0]$1714
+     3/37: $1$mem2reg_wr$\registers$synth/rtl/register_file.v:32$1703_DATA[31:0]$1710
+     4/37: $1$mem2reg_wr$\registers$synth/rtl/register_file.v:32$1703_ADDR[4:0]$1709
+     5/37: $1\i[31:0]
+     6/37: $0\registers[31][31:0]
+     7/37: $0\registers[30][31:0]
+     8/37: $0\registers[29][31:0]
+     9/37: $0\registers[28][31:0]
+    10/37: $0\registers[27][31:0]
+    11/37: $0\registers[26][31:0]
+    12/37: $0\registers[25][31:0]
+    13/37: $0\registers[24][31:0]
+    14/37: $0\registers[23][31:0]
+    15/37: $0\registers[22][31:0]
+    16/37: $0\registers[21][31:0]
+    17/37: $0\registers[20][31:0]
+    18/37: $0\registers[19][31:0]
+    19/37: $0\registers[18][31:0]
+    20/37: $0\registers[17][31:0]
+    21/37: $0\registers[16][31:0]
+    22/37: $0\registers[15][31:0]
+    23/37: $0\registers[14][31:0]
+    24/37: $0\registers[13][31:0]
+    25/37: $0\registers[12][31:0]
+    26/37: $0\registers[11][31:0]
+    27/37: $0\registers[10][31:0]
+    28/37: $0\registers[9][31:0]
+    29/37: $0\registers[8][31:0]
+    30/37: $0\registers[7][31:0]
+    31/37: $0\registers[6][31:0]
+    32/37: $0\registers[5][31:0]
+    33/37: $0\registers[4][31:0]
+    34/37: $0\registers[3][31:0]
+    35/37: $0\registers[2][31:0]
+    36/37: $0\registers[1][31:0]
+    37/37: $0\registers[0][31:0]
+Creating decoders for process `\program_counter.$proc$synth/rtl/program_counter.v:10$1700'.
+     1/1: $0\pc[31:0]
+Creating decoders for process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+Creating decoders for process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:68$1122'.
+     1/1: $1\instruction[31:0]
+Creating decoders for process `\instruction_decoder.$proc$synth/rtl/instruction_decoder.v:21$834'.
+     1/1: $1\immediate[31:0]
+Creating decoders for process `\imm_gen.$proc$synth/rtl/imm_gen.v:9$833'.
+     1/1: $1\immediate[31:0]
+Creating decoders for process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+Creating decoders for process `\data_memory.$proc$synth/rtl/data_memory.v:31$314'.
+     1/1: $1\read_data[31:0]
+Creating decoders for process `\data_memory.$proc$synth/rtl/data_memory.v:23$303'.
+     1/3: $1$memwr$\memory$synth/rtl/data_memory.v:26$302_EN[31:0]$313
+     2/3: $1$memwr$\memory$synth/rtl/data_memory.v:26$302_DATA[31:0]$312
+     3/3: $1$memwr$\memory$synth/rtl/data_memory.v:26$302_ADDR[7:0]$311
+Creating decoders for process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+     1/29: $2\jump[0:0]
+     2/29: $7\reg_write[0:0]
+     3/29: $11\alu_control[3:0]
+     4/29: $10\alu_control[3:0]
+     5/29: $5\alu_src[0:0]
+     6/29: $6\reg_write[0:0]
+     7/29: $9\alu_control[3:0]
+     8/29: $4\alu_src[0:0]
+     9/29: $5\reg_write[0:0]
+    10/29: $8\alu_control[3:0]
+    11/29: $3\alu_src[0:0]
+    12/29: $4\reg_write[0:0]
+    13/29: $7\alu_control[3:0]
+    14/29: $2\alu_src[0:0]
+    15/29: $3\reg_write[0:0]
+    16/29: $2\reg_write[0:0]
+    17/29: $6\alu_control[3:0]
+    18/29: $5\alu_control[3:0]
+    19/29: $4\alu_control[3:0]
+    20/29: $3\alu_control[3:0]
+    21/29: $2\alu_control[3:0]
+    22/29: $1\reg_write[0:0]
+    23/29: $1\alu_control[3:0]
+    24/29: $1\jump[0:0]
+    25/29: $1\branch[0:0]
+    26/29: $1\alu_src[0:0]
+    27/29: $1\mem_to_reg[0:0]
+    28/29: $1\mem_write[0:0]
+    29/29: $1\mem_read[0:0]
+Creating decoders for process `\branch_comparator.$proc$synth/rtl/branch_comparator.v:9$16'.
+     1/1: $1\branch_taken[0:0]
+Creating decoders for process `\alu.$proc$synth/rtl/alu.v:9$2'.
+     1/1: $1\result[31:0]
+
+13.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\register_file.$mem2reg_rd$\registers$synth/rtl/register_file.v:41$1705_DATA' from process `\register_file.$proc$synth/rtl/register_file.v:0$1722'.
+No latch inferred for signal `\register_file.$mem2reg_rd$\registers$synth/rtl/register_file.v:38$1704_DATA' from process `\register_file.$proc$synth/rtl/register_file.v:0$1719'.
+No latch inferred for signal `\instruction_memory.\i' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$836_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$837_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$838_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$839_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$840_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$841_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$842_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$843_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$844_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$845_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$846_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$847_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$848_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$849_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$850_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$851_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$852_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$853_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$854_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$855_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$856_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$857_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$858_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$859_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$860_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$861_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$862_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$863_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$864_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$865_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$866_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$867_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$868_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$869_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$870_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$871_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$872_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$873_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$874_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$875_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$876_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$877_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$878_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$879_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$880_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$881_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$882_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$883_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$884_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$885_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$886_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$887_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$888_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$889_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$890_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$891_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$892_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$893_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$894_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$895_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$896_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$897_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$898_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$899_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$900_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$901_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$902_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$903_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$904_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$905_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$906_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$907_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$908_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$909_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$910_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$911_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$912_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$913_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$914_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$915_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$916_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$917_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$918_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$919_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$920_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$921_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$922_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$923_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$924_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$925_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$926_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$927_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$928_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$929_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$930_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$931_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$932_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$933_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$934_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$935_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$936_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$937_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$938_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$939_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$940_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$941_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$942_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$943_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$944_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$945_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$946_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$947_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$948_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$949_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$950_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$951_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$952_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$953_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$954_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$955_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$956_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$957_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$958_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$959_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$960_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$961_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$962_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$963_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$964_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$965_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$966_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$967_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$968_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$969_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$970_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$971_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$972_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$973_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$974_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$975_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$976_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$977_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$978_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$979_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$980_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$981_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$982_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$983_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$984_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$985_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$986_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$987_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$988_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$989_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$990_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$991_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$992_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$993_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$994_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$995_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$996_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$997_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$998_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$999_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1000_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1001_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1002_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1003_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1004_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1005_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1006_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1007_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1008_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1009_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1010_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1011_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1012_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1013_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1014_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1015_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1016_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1017_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1018_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1019_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1020_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1021_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1022_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1023_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1024_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1025_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1026_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1027_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1028_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1029_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1030_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1031_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1032_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1033_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1034_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1035_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1036_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1037_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1038_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1039_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1040_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1041_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1042_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1043_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1044_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1045_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1046_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1047_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1048_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1049_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1050_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1051_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1052_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1053_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1054_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1055_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1056_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1057_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1058_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1059_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1060_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1061_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1062_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1063_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1064_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1065_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1066_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1067_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1068_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1069_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1070_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1071_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1072_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1073_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1074_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1075_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1076_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1077_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1078_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1079_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1080_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1081_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1082_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1083_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1084_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1085_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1086_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1087_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1088_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1089_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1090_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:12$1091_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:15$1092_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:16$1093_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:19$1094_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:20$1095_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:21$1096_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:22$1097_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:23$1098_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:26$1099_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:27$1100_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:28$1101_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:31$1102_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:32$1103_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:35$1104_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:36$1105_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:39$1106_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:40$1107_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:42$1108_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:43$1109_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:45$1110_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:46$1111_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:48$1112_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:49$1113_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:52$1114_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:53$1115_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:56$1116_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:57$1117_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:60$1118_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:61$1119_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:63$1120_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.$memwr$\memory$synth/rtl/instruction_memory.v:64$1121_EN' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+No latch inferred for signal `\instruction_memory.\instruction' from process `\instruction_memory.$proc$synth/rtl/instruction_memory.v:68$1122'.
+No latch inferred for signal `\instruction_decoder.\immediate' from process `\instruction_decoder.$proc$synth/rtl/instruction_decoder.v:21$834'.
+No latch inferred for signal `\imm_gen.\immediate' from process `\imm_gen.$proc$synth/rtl/imm_gen.v:9$833'.
+No latch inferred for signal `\data_memory.\i' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$46_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$47_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$48_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$49_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$50_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$51_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$52_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$53_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$54_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$55_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$56_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$57_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$58_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$59_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$60_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$61_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$62_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$63_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$64_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$65_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$66_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$67_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$68_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$69_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$70_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$71_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$72_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$73_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$74_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$75_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$76_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$77_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$78_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$79_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$80_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$81_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$82_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$83_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$84_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$85_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$86_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$87_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$88_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$89_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$90_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$91_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$92_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$93_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$94_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$95_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$96_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$97_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$98_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$99_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$100_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$101_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$102_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$103_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$104_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$105_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$106_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$107_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$108_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$109_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$110_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$111_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$112_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$113_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$114_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$115_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$116_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$117_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$118_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$119_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$120_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$121_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$122_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$123_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$124_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$125_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$126_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$127_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$128_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$129_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$130_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$131_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$132_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$133_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$134_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$135_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$136_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$137_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$138_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$139_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$140_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$141_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$142_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$143_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$144_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$145_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$146_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$147_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$148_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$149_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$150_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$151_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$152_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$153_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$154_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$155_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$156_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$157_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$158_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$159_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$160_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$161_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$162_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$163_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$164_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$165_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$166_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$167_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$168_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$169_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$170_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$171_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$172_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$173_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$174_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$175_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$176_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$177_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$178_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$179_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$180_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$181_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$182_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$183_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$184_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$185_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$186_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$187_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$188_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$189_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$190_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$191_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$192_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$193_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$194_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$195_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$196_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$197_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$198_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$199_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$200_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$201_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$202_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$203_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$204_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$205_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$206_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$207_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$208_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$209_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$210_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$211_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$212_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$213_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$214_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$215_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$216_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$217_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$218_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$219_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$220_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$221_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$222_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$223_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$224_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$225_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$226_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$227_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$228_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$229_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$230_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$231_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$232_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$233_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$234_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$235_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$236_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$237_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$238_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$239_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$240_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$241_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$242_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$243_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$244_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$245_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$246_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$247_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$248_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$249_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$250_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$251_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$252_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$253_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$254_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$255_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$256_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$257_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$258_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$259_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$260_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$261_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$262_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$263_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$264_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$265_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$266_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$267_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$268_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$269_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$270_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$271_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$272_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$273_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$274_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$275_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$276_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$277_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$278_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$279_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$280_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$281_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$282_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$283_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$284_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$285_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$286_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$287_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$288_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$289_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$290_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$291_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$292_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$293_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$294_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$295_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$296_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$297_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$298_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$299_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$300_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:18$301_EN' from process `\data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+No latch inferred for signal `\data_memory.\read_data' from process `\data_memory.$proc$synth/rtl/data_memory.v:31$314'.
+No latch inferred for signal `\control_unit.\alu_control' from process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+No latch inferred for signal `\control_unit.\reg_write' from process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+No latch inferred for signal `\control_unit.\mem_read' from process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+No latch inferred for signal `\control_unit.\mem_write' from process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+No latch inferred for signal `\control_unit.\mem_to_reg' from process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+No latch inferred for signal `\control_unit.\alu_src' from process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+No latch inferred for signal `\control_unit.\branch' from process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+No latch inferred for signal `\control_unit.\jump' from process `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+No latch inferred for signal `\branch_comparator.\branch_taken' from process `\branch_comparator.$proc$synth/rtl/branch_comparator.v:9$16'.
+No latch inferred for signal `\alu.\result' from process `\alu.$proc$synth/rtl/alu.v:9$2'.
+No latch inferred for signal `\alu.\zero' from process `\alu.$proc$synth/rtl/alu.v:9$2'.
+
+13.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\register_file.\i' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2956' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[0]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2959' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[1]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2962' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[2]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2965' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[3]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2968' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[4]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2971' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[5]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2974' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[6]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2977' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[7]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2980' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[8]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2983' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[9]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2986' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[10]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2989' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[11]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2992' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[12]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2995' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[13]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$2998' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[14]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3001' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[15]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3004' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[16]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3007' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[17]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3010' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[18]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3013' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[19]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3016' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[20]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3019' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[21]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3022' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[22]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3025' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[23]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3028' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[24]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3031' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[25]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3034' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[26]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3037' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[27]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3040' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[28]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3043' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[29]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3046' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[30]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3049' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.\registers[31]' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3052' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.$mem2reg_wr$\registers$synth/rtl/register_file.v:32$1703_ADDR' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3055' with positive edge clock and positive level reset.
+Creating register for signal `\register_file.$mem2reg_wr$\registers$synth/rtl/register_file.v:32$1703_DATA' using process `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+  created $adff cell `$procdff$3058' with positive edge clock and positive level reset.
+Creating register for signal `\program_counter.\pc' using process `\program_counter.$proc$synth/rtl/program_counter.v:10$1700'.
+  created $adff cell `$procdff$3061' with positive edge clock and positive level reset.
+Creating register for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:26$302_ADDR' using process `\data_memory.$proc$synth/rtl/data_memory.v:23$303'.
+  created $dff cell `$procdff$3062' with positive edge clock.
+Creating register for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:26$302_DATA' using process `\data_memory.$proc$synth/rtl/data_memory.v:23$303'.
+  created $dff cell `$procdff$3063' with positive edge clock.
+Creating register for signal `\data_memory.$memwr$\memory$synth/rtl/data_memory.v:26$302_EN' using process `\data_memory.$proc$synth/rtl/data_memory.v:23$303'.
+  created $dff cell `$procdff$3064' with positive edge clock.
+
+13.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+13.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\register_file.$proc$synth/rtl/register_file.v:0$1722'.
+Removing empty process `register_file.$proc$synth/rtl/register_file.v:0$1722'.
+Found and cleaned up 1 empty switch in `\register_file.$proc$synth/rtl/register_file.v:0$1719'.
+Removing empty process `register_file.$proc$synth/rtl/register_file.v:0$1719'.
+Found and cleaned up 2 empty switches in `\register_file.$proc$synth/rtl/register_file.v:26$1706'.
+Removing empty process `register_file.$proc$synth/rtl/register_file.v:26$1706'.
+Found and cleaned up 2 empty switches in `\program_counter.$proc$synth/rtl/program_counter.v:10$1700'.
+Removing empty process `program_counter.$proc$synth/rtl/program_counter.v:10$1700'.
+Removing empty process `instruction_memory.$proc$synth/rtl/instruction_memory.v:0$1413'.
+Found and cleaned up 1 empty switch in `\instruction_memory.$proc$synth/rtl/instruction_memory.v:68$1122'.
+Removing empty process `instruction_memory.$proc$synth/rtl/instruction_memory.v:68$1122'.
+Found and cleaned up 1 empty switch in `\instruction_decoder.$proc$synth/rtl/instruction_decoder.v:21$834'.
+Removing empty process `instruction_decoder.$proc$synth/rtl/instruction_decoder.v:21$834'.
+Found and cleaned up 1 empty switch in `\imm_gen.$proc$synth/rtl/imm_gen.v:9$833'.
+Removing empty process `imm_gen.$proc$synth/rtl/imm_gen.v:9$833'.
+Removing empty process `data_memory.$proc$synth/rtl/data_memory.v:0$576'.
+Found and cleaned up 1 empty switch in `\data_memory.$proc$synth/rtl/data_memory.v:31$314'.
+Removing empty process `data_memory.$proc$synth/rtl/data_memory.v:31$314'.
+Found and cleaned up 1 empty switch in `\data_memory.$proc$synth/rtl/data_memory.v:23$303'.
+Removing empty process `data_memory.$proc$synth/rtl/data_memory.v:23$303'.
+Found and cleaned up 12 empty switches in `\control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+Removing empty process `control_unit.$proc$synth/rtl/control_unit.v:29$23'.
+Found and cleaned up 1 empty switch in `\branch_comparator.$proc$synth/rtl/branch_comparator.v:9$16'.
+Removing empty process `branch_comparator.$proc$synth/rtl/branch_comparator.v:9$16'.
+Found and cleaned up 1 empty switch in `\alu.$proc$synth/rtl/alu.v:9$2'.
+Removing empty process `alu.$proc$synth/rtl/alu.v:9$2'.
+Cleaned up 25 empty switches.
+
+13.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module register_file.
+<suppressed ~41 debug messages>
+Optimizing module program_counter.
+<suppressed ~1 debug messages>
+Optimizing module instruction_memory.
+<suppressed ~2 debug messages>
+Optimizing module instruction_decoder.
+Optimizing module imm_gen.
+Optimizing module data_memory.
+<suppressed ~4 debug messages>
+Optimizing module control_unit.
+<suppressed ~17 debug messages>
+Optimizing module branch_comparator.
+<suppressed ~1 debug messages>
+Optimizing module alu.
+<suppressed ~2 debug messages>
+Optimizing module cpu_core.
+<suppressed ~1 debug messages>
+
+14. Executing OPT pass (performing simple optimizations).
+
+14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module register_file.
+Optimizing module program_counter.
+Optimizing module instruction_memory.
+Optimizing module instruction_decoder.
+Optimizing module imm_gen.
+Optimizing module data_memory.
+Optimizing module control_unit.
+Optimizing module branch_comparator.
+Optimizing module alu.
+Optimizing module cpu_core.
+
+14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\register_file'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\program_counter'.
+Finding identical cells in module `\instruction_memory'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\imm_gen'.
+Finding identical cells in module `\data_memory'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\control_unit'.
+<suppressed ~249 debug messages>
+Finding identical cells in module `\branch_comparator'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\cpu_core'.
+Removed a total of 87 cells.
+
+14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \register_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1810.
+    dead port 2/2 on $mux $procmux$1810.
+    dead port 1/2 on $mux $procmux$1807.
+    dead port 2/2 on $mux $procmux$1807.
+    dead port 32/33 on $pmux $procmux$1773.
+    dead port 32/33 on $pmux $procmux$1740.
+Running muxtree optimizer on module \program_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \imm_gen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$2711.
+    dead port 2/2 on $mux $procmux$2851.
+    dead port 2/2 on $mux $procmux$2849.
+    dead port 2/2 on $mux $procmux$2828.
+    dead port 2/2 on $mux $procmux$2826.
+    dead port 2/2 on $mux $procmux$2692.
+    dead port 1/2 on $mux $procmux$2824.
+    dead port 2/2 on $mux $procmux$2690.
+    dead port 2/2 on $mux $procmux$2671.
+    dead port 2/2 on $mux $procmux$2802.
+    dead port 2/2 on $mux $procmux$2669.
+    dead port 2/2 on $mux $procmux$2650.
+    dead port 2/2 on $mux $procmux$2800.
+    dead port 2/2 on $mux $procmux$2648.
+    dead port 2/2 on $mux $procmux$2629.
+    dead port 2/2 on $mux $procmux$2627.
+    dead port 2/2 on $mux $procmux$2784.
+    dead port 2/2 on $mux $procmux$2612.
+    dead port 2/2 on $mux $procmux$2610.
+    dead port 2/2 on $mux $procmux$2782.
+    dead port 2/2 on $mux $procmux$2595.
+    dead port 2/2 on $mux $procmux$2593.
+    dead port 1/2 on $mux $procmux$2780.
+    dead port 2/2 on $mux $procmux$2578.
+    dead port 2/2 on $mux $procmux$2576.
+    dead port 2/2 on $mux $procmux$2763.
+    dead port 1/2 on $mux $procmux$2574.
+    dead port 2/2 on $mux $procmux$2558.
+    dead port 2/2 on $mux $procmux$2556.
+    dead port 1/2 on $mux $procmux$2554.
+    dead port 2/2 on $mux $procmux$2538.
+    dead port 2/2 on $mux $procmux$2749.
+    dead port 2/2 on $mux $procmux$2536.
+    dead port 1/2 on $mux $procmux$2534.
+    dead port 2/2 on $mux $procmux$2518.
+    dead port 2/2 on $mux $procmux$2512.
+    dead port 2/2 on $mux $procmux$2506.
+    dead port 2/2 on $mux $procmux$2730.
+Running muxtree optimizer on module \branch_comparator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 44 multiplexer ports.
+<suppressed ~57 debug messages>
+
+14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \register_file.
+  Optimizing cells in module \program_counter.
+  Optimizing cells in module \instruction_memory.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \imm_gen.
+  Optimizing cells in module \data_memory.
+    Consolidated identical input bits for $mux cell $procmux$2494:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$2494_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$2494_Y [0]
+      New connections: $procmux$2494_Y [31:1] = { $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] $procmux$2494_Y [0] }
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \control_unit.
+    New ctrl vector for $pmux cell $procmux$2721: { $procmux$2869_CMP $procmux$2865_CMP $auto$opt_reduce.cc:137:opt_pmux$3067 }
+    New ctrl vector for $pmux cell $procmux$2902: { $procmux$2907_CMP $auto$opt_reduce.cc:137:opt_pmux$3069 }
+    New ctrl vector for $pmux cell $procmux$2874: { $procmux$2887_CMP $procmux$2907_CMP $auto$opt_reduce.cc:137:opt_pmux$3071 $procmux$2890_CMP }
+    New ctrl vector for $pmux cell $procmux$2740: { $procmux$2869_CMP $procmux$2865_CMP $auto$opt_reduce.cc:137:opt_pmux$3073 }
+  Optimizing cells in module \control_unit.
+  Optimizing cells in module \branch_comparator.
+  Optimizing cells in module \alu.
+  Optimizing cells in module \cpu_core.
+Performed a total of 5 changes.
+
+14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\register_file'.
+Finding identical cells in module `\program_counter'.
+Finding identical cells in module `\instruction_memory'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\imm_gen'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\control_unit'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\branch_comparator'.
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\cpu_core'.
+Removed a total of 10 cells.
+
+14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$3004 ($adff) from module register_file (D = \write_data, Q = \registers[15]).
+Adding EN signal on $procdff$3019 ($adff) from module register_file (D = \write_data, Q = \registers[20]).
+Adding EN signal on $procdff$3001 ($adff) from module register_file (D = \write_data, Q = \registers[14]).
+Adding EN signal on $procdff$3034 ($adff) from module register_file (D = \write_data, Q = \registers[25]).
+Handling D = Q on $procdff$2956 ($adff) from module register_file (removing D path).
+Adding EN signal on $procdff$3007 ($adff) from module register_file (D = \write_data, Q = \registers[16]).
+Adding EN signal on $procdff$2959 ($adff) from module register_file (D = \write_data, Q = \registers[0]).
+Adding EN signal on $procdff$2962 ($adff) from module register_file (D = \write_data, Q = \registers[1]).
+Adding EN signal on $procdff$3031 ($adff) from module register_file (D = \write_data, Q = \registers[24]).
+Adding EN signal on $procdff$2965 ($adff) from module register_file (D = \write_data, Q = \registers[2]).
+Adding EN signal on $procdff$3052 ($adff) from module register_file (D = \write_data, Q = \registers[31]).
+Adding EN signal on $procdff$2968 ($adff) from module register_file (D = \write_data, Q = \registers[3]).
+Adding EN signal on $procdff$3010 ($adff) from module register_file (D = \write_data, Q = \registers[17]).
+Adding EN signal on $procdff$2971 ($adff) from module register_file (D = \write_data, Q = \registers[4]).
+Adding EN signal on $procdff$3049 ($adff) from module register_file (D = \write_data, Q = \registers[30]).
+Adding EN signal on $procdff$2974 ($adff) from module register_file (D = \write_data, Q = \registers[5]).
+Adding EN signal on $procdff$3025 ($adff) from module register_file (D = \write_data, Q = \registers[22]).
+Adding EN signal on $procdff$2977 ($adff) from module register_file (D = \write_data, Q = \registers[6]).
+Adding EN signal on $procdff$3046 ($adff) from module register_file (D = \write_data, Q = \registers[29]).
+Adding EN signal on $procdff$2980 ($adff) from module register_file (D = \write_data, Q = \registers[7]).
+Adding EN signal on $procdff$3013 ($adff) from module register_file (D = \write_data, Q = \registers[18]).
+Adding EN signal on $procdff$2983 ($adff) from module register_file (D = \write_data, Q = \registers[8]).
+Adding EN signal on $procdff$3043 ($adff) from module register_file (D = \write_data, Q = \registers[28]).
+Adding EN signal on $procdff$2986 ($adff) from module register_file (D = \write_data, Q = \registers[9]).
+Adding EN signal on $procdff$3028 ($adff) from module register_file (D = \write_data, Q = \registers[23]).
+Adding EN signal on $procdff$2989 ($adff) from module register_file (D = \write_data, Q = \registers[10]).
+Adding EN signal on $procdff$3040 ($adff) from module register_file (D = \write_data, Q = \registers[27]).
+Adding EN signal on $procdff$2992 ($adff) from module register_file (D = \write_data, Q = \registers[11]).
+Adding EN signal on $procdff$3016 ($adff) from module register_file (D = \write_data, Q = \registers[19]).
+Adding EN signal on $procdff$2995 ($adff) from module register_file (D = \write_data, Q = \registers[12]).
+Adding EN signal on $procdff$3037 ($adff) from module register_file (D = \write_data, Q = \registers[26]).
+Adding EN signal on $procdff$2998 ($adff) from module register_file (D = \write_data, Q = \registers[13]).
+Adding EN signal on $procdff$3022 ($adff) from module register_file (D = \write_data, Q = \registers[21]).
+Setting constant 0-bit at position 0 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 1 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 2 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 3 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 4 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 1-bit at position 5 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 6 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 7 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 8 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 9 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 10 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 11 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 12 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 13 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 14 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 15 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 16 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 17 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 18 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 19 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 20 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 21 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 22 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 23 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 24 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 25 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 26 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 27 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 28 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 29 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 30 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 0-bit at position 31 on $procdff$2956 ($dlatch) from module register_file.
+Setting constant 1-bit at position 0 on $procdff$3055 ($adff) from module register_file.
+Setting constant 1-bit at position 1 on $procdff$3055 ($adff) from module register_file.
+Setting constant 1-bit at position 2 on $procdff$3055 ($adff) from module register_file.
+Setting constant 1-bit at position 3 on $procdff$3055 ($adff) from module register_file.
+Setting constant 1-bit at position 4 on $procdff$3055 ($adff) from module register_file.
+Setting constant 1-bit at position 0 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 1 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 2 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 3 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 4 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 5 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 6 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 7 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 8 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 9 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 10 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 11 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 12 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 13 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 14 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 15 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 16 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 17 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 18 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 19 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 20 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 21 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 22 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 23 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 24 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 25 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 26 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 27 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 28 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 29 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 30 on $procdff$3058 ($adff) from module register_file.
+Setting constant 1-bit at position 31 on $procdff$3058 ($adff) from module register_file.
+Adding EN signal on $procdff$3061 ($adff) from module program_counter (D = $procmux$2469_Y, Q = \pc).
+
+14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \register_file..
+Finding unused cells or wires in module \program_counter..
+Finding unused cells or wires in module \instruction_memory..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \imm_gen..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \branch_comparator..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \cpu_core..
+Removed 71 unused cells and 1523 unused wires.
+<suppressed ~82 debug messages>
+
+14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module branch_comparator.
+Optimizing module control_unit.
+Optimizing module cpu_core.
+Optimizing module data_memory.
+Optimizing module imm_gen.
+Optimizing module instruction_decoder.
+Optimizing module instruction_memory.
+Optimizing module program_counter.
+Optimizing module register_file.
+
+14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \branch_comparator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \imm_gen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \program_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \register_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \branch_comparator.
+  Optimizing cells in module \control_unit.
+  Optimizing cells in module \cpu_core.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \imm_gen.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \instruction_memory.
+  Optimizing cells in module \program_counter.
+  Optimizing cells in module \register_file.
+Performed a total of 0 changes.
+
+14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Finding identical cells in module `\branch_comparator'.
+Finding identical cells in module `\control_unit'.
+Finding identical cells in module `\cpu_core'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\imm_gen'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_memory'.
+Finding identical cells in module `\program_counter'.
+Finding identical cells in module `\register_file'.
+Removed a total of 0 cells.
+
+14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \branch_comparator..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \cpu_core..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \imm_gen..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_memory..
+Finding unused cells or wires in module \program_counter..
+Finding unused cells or wires in module \register_file..
+
+14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module branch_comparator.
+Optimizing module control_unit.
+Optimizing module cpu_core.
+Optimizing module data_memory.
+Optimizing module imm_gen.
+Optimizing module instruction_decoder.
+Optimizing module instruction_memory.
+Optimizing module program_counter.
+Optimizing module register_file.
+
+14.16. Finished OPT passes. (There is nothing left to do.)
+
+15. Executing CHECK pass (checking for obvious problems).
+Checking module alu...
+Checking module branch_comparator...
+Checking module control_unit...
+Checking module cpu_core...
+Checking module data_memory...
+Checking module imm_gen...
+Checking module instruction_decoder...
+Checking module instruction_memory...
+Checking module program_counter...
+Checking module register_file...
+Found and reported 0 problems.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: deef15aa6c, CPU: user 0.40s system 0.00s, MEM: 23.53 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 39% 15x read_verilog (0 sec), 14% 4x opt_expr (0 sec), ...
