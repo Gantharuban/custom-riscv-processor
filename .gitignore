@@ -1,0 +1,7 @@
+pdk/
+obj_dir/
+.history_sta
+__pycache__/
+*.pyc
+*.vcd
+*.fst

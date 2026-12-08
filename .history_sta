@@ -1,0 +1,53 @@
+help read_verilog
+help read_verilog
+help link_design
+read_liberty pdk/sky130_fd_sc_hd/generated/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog /tmp/cpu_core_sta.v
+link_design cpu_core
+puts "===== DESIGN LINKED SUCCESSFULLY ====="
+exit
+help set_operating_conditions
+help report_operating_conditions
+read_liberty pdk/sky130_fd_sc_hd/generated/sky130_fd_sc_hd__tt_025C_1v80.lib
+set_operating_conditions tt_025C_1v80
+puts "===== OPERATING CONDITION SET ====="
+exit
+read_liberty pdk/sky130_fd_sc_hd/generated/sky130_fd_sc_hd__tt_025C_1v80.lib
+set_operating_conditions tt_025C_1v80
+read_verilog /tmp/cpu_core_sta.v
+link_design cpu_core
+read_sdc reports/ppa/cpu_core.sdc
+set_input_transition 0.1 [get_ports {clk reset}]
+set_clock_transition 0.1 [get_clocks core_clk]
+set_load 0.05 [all_outputs]
+puts "\n===== DESIGN CHECK ====="
+check_setup
+puts "\n===== WORST TIMING PATH ====="
+report_checks -path_delay max -format full_clock_expanded -fields {slew cap fanout} -digits 4
+puts "\n===== WORST SLACK ====="
+report_worst_slack
+exit
+help check_setup
+read_liberty pdk/sky130_fd_sc_hd/generated/sky130_fd_sc_hd__tt_025C_1v80.lib
+set_operating_conditions tt_025C_1v80
+read_verilog /tmp/cpu_core_sta.v
+link_design cpu_core
+read_sdc reports/ppa/cpu_core.sdc
+set_input_transition 0.1 [get_ports {clk reset}]
+set_clock_transition 0.1 [get_clocks core_clk]
+set_load 0.05 [all_outputs]
+check_setup -unconstrained_endpoints -verbose
+exit
+help report_port
+help report_checks
+read_liberty pdk/sky130_fd_sc_hd/generated/sky130_fd_sc_hd__tt_025C_1v80.lib
+set_operating_conditions tt_025C_1v80
+read_verilog /tmp/cpu_core_sta.v
+link_design cpu_core
+read_sdc reports/ppa/cpu_core.sdc
+puts "\n===== DEBUG INSTRUCTION BIT 0 ====="
+report_checks -to [get_ports {debug_instruction[0]}] -path_delay max -format full
+report_checks -to [get_ports {debug_instruction[0]}] -unconstrained
+puts "\n===== DEBUG PC OUTPUT ====="
+report_checks -to [get_ports {debug_pc[0]}] -path_delay max -format full
+exit
